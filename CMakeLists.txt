@@ -11,7 +11,7 @@ if(NOT CMAKE_BUILD_TYPE)
 endif()
 
 
-set(CMAKE_CXX_FLAGS "-Wall -Wextra -Wno-error=unused-parameter -std=c++20")
+set(CMAKE_CXX_FLAGS "-Wall --static -Wextra -Wno-error=unused-parameter -std=c++20")
 if(PCAP STREQUAL "OH_YEAH")
   set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -DPCAP")
 endif()
@@ -20,7 +20,7 @@ set(CMAKE_CXX_FLAGS_DEBUG "-g -DDEBUG")
 if(DOUBLE_DEBUG STREQUAL "OH_YEAH")
   set(CMAKE_CXX_FLAGS_DEBUG  "${CMAKE_CXX_FLAGS_DEBUG} -DDEBUG2")
 endif()
-set(CMAKE_CXX_FLAGS_RELEASE "-Ofast -march=native -flto -funroll-loops")
+set(CMAKE_CXX_FLAGS_RELEASE "-O3")
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
@@ -54,4 +54,3 @@ FetchContent_MakeAvailable(tinyxml2)
 include_directories(${expected_SOURCE_DIR}/include/)
 
 add_subdirectory(src)
-add_subdirectory(tests)

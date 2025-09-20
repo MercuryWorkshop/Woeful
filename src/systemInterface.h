@@ -1,7 +1,6 @@
 #include "packets.h"
 #include "server.h"
 #include <arpa/inet.h>
-#include <bits/types/res_state.h>
 #include <cerrno>
 #include <cstdint>
 #include <cstdio>

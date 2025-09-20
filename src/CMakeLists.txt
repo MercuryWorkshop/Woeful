@@ -24,7 +24,7 @@ FetchContent_MakeAvailable(PcapPlusPlus)
 
 include_directories(${PcapPlusPlus_SOURCE_DIR}/Packet++/header)
 
-target_link_libraries(woeful PRIVATE usockets z CLI11::CLI11 Pcap++ Packet++ Common++ pcap tinyxml2)
+target_link_libraries(woeful PRIVATE usockets z CLI11::CLI11 tinyxml2)
 
 install(TARGETS woeful RUNTIME DESTINATION bin)
 
